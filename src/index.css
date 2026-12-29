@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/hanken-grotesk';
+
+html, body, #root { height: 100%; margin: 0; overflow: hidden; }
+body { font-family: 'Hanken Grotesk Variable', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; color-scheme: light; }
+canvas { touch-action: none; }
+
+/* While the view is turned with the mouse */
+body.gripping main canvas { cursor: move; }
+
+/* The dot in the middle grows on something you can click */
+body[style*='cursor: pointer'] .aim { transform: scale(2.2); }

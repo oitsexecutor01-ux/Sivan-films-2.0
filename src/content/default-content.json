@@ -1,0 +1,249 @@
+{
+ "rooms": [
+  {
+   "id": "ad",
+   "name": "AD Film Room",
+   "short": "Advertising & film",
+   "kicker": "FROM THE FIRST IDEA TO THE FINAL FRAME",
+   "description": "An idea becomes a story. A story becomes your brand.",
+   "intro": "Advertising is at the heart of Sivan Films. Explore a working production set and the craft behind compelling brand communication.",
+   "services": [
+    "Advertising Films & Television Commercials",
+    "Corporate & Company Profile Films",
+    "Brand & Product Promotional Films",
+    "Theatre Advertisements",
+    "Concept Development, Script & Storyboard",
+    "Casting, Location Planning & Production",
+    "Editing, Colour Correction, Voice-over & Music",
+    "VFX, Graphics & AI-assisted Advertising Content",
+    "Digital Campaigns, Social Videos & Reels"
+   ]
+  },
+  {
+   "id": "meta",
+   "name": "Metaverse Room",
+   "short": "Immersive experiences",
+   "kicker": "SPACES THAT GO BEYOND THE SCREEN",
+   "description": "Step into a different kind of brand experience.",
+   "intro": "Bring products, places and ideas closer through interactive virtual experiences. Enter the recovered Sivan Jewellery showroom or explore the billboard content demonstration.",
+   "services": [
+    "360° Virtual Tours",
+    "VR Experiences & Training Demonstrations",
+    "AR Try-on & Product Visualisation",
+    "3D Virtual Stores & Showrooms",
+    "Virtual Expos & Exhibitions",
+    "Architectural & Product Visualisation",
+    "3D Billboard / LED Content Animation",
+    "3D Billboard Installation — proposed service, pending company approval"
+   ]
+  },
+  {
+   "id": "animation",
+   "name": "Animation Room",
+   "short": "Ideas in motion",
+   "kicker": "SHAPING WHAT DOES NOT EXIST. YET.",
+   "description": "From a sculpted letter to a world in motion.",
+   "intro": "Discover animation for advertising, product storytelling and complex explanations. Explore the ANIMATION sculpture and discover our visual production capabilities.",
+   "services": [
+    "3D Product Animation",
+    "Advertising Animation",
+    "Architectural Visualisation",
+    "Medical & Industrial Visualisation",
+    "Motion Graphics",
+    "VFX & Post-production",
+    "Animated Explainer Content"
+   ]
+  },
+  {
+   "id": "media",
+   "name": "Media Planning",
+   "short": "The right audience",
+   "kicker": "A GREAT STORY DESERVES THE RIGHT STAGE",
+   "description": "Connect your message with the people who matter.",
+   "intro": "Explore how audience, channel selection and campaign timing work together. Browse television channel names and logos, then choose ‘Need to advertise here?’ to contact Sivan Films.",
+   "services": [
+    "Audience & Campaign Objectives",
+    "Media Channel Selection",
+    "Campaign Planning & Scheduling",
+    "Television Advertising",
+    "Theatre Advertising",
+    "Outdoor & Digital Advertising",
+    "Customised Media Plan Enquiries"
+   ]
+  },
+  {
+   "id": "about",
+   "name": "About Sivan Films",
+   "short": "Our story & capabilities",
+   "kicker": "ADVERTISING COMES FIRST. SINCE 2003.",
+   "description": "Creative communication. Immersive experiences. South India.",
+   "intro": "Established in 2003, Sivan Films is an Advertising Film Production Company directed by Ramesh. We help businesses build their identity through advertising, creative media, visual communication and immersive experiences. We operate in Chennai, Salem and Bengaluru and serve businesses across South India.",
+   "services": [
+    "Advertising-led creative solutions",
+    "Concept, script, production & final delivery",
+    "360° tours, VR, AR & virtual stores",
+    "Animation, digital content & photography",
+    "Events, customer engagement & celebrity concepts",
+    "Director: Ramesh",
+    "Chennai | Salem | Bengaluru"
+   ]
+  },
+  {
+   "id": "contact",
+   "name": "Contact Us",
+   "short": "Let’s talk about your project",
+   "kicker": "LET’S CREATE YOUR NEXT BIG STORY.",
+   "description": "A comfortable space for a new conversation.",
+   "intro": "Welcome to the Let’s Talk lounge. Discuss your next film, campaign or immersive experience with Sivan Films. Call, email or prepare a project enquiry on WhatsApp.",
+   "services": [
+    "Call, WhatsApp & email",
+    "Tell us about your project",
+    "Plan a studio visit"
+   ]
+  }
+ ],
+ "additional": [
+  {
+   "title": "Events & Customer Carnival",
+   "text": "Bring brands and customers together through promotional events, entertainment, launch content, exhibitions and customer engagement experiences.",
+   "items": [
+    "Product Launch & Exhibition Content",
+    "Customer Engagement & Brand Activation",
+    "Retail & Seasonal Promotional Campaigns"
+   ]
+  },
+  {
+   "title": "Celebrity & Model Campaigns",
+   "text": "Creative advertising concepts involving actors, artists, models and influencers, with coordination discussed according to each project.",
+   "items": [
+    "Celebrity & Artist Coordination",
+    "Model-based Advertising Concepts",
+    "Influencer Campaign Content",
+    "Campaign Production"
+   ]
+  },
+  {
+   "title": "Commercial Photography",
+   "text": "Professional visual content for products, people and businesses.",
+   "items": [
+    "Product & Jewellery Photography",
+    "Textile, Fashion & Model Photography",
+    "Corporate & Advertising Photography",
+    "Event Photography"
+   ]
+  }
+ ],
+ "industries": [
+  "Jewellery & Retail",
+  "Textile & Fashion",
+  "Hospitals & Healthcare",
+  "Schools & Colleges",
+  "Hotels & Resorts",
+  "Real Estate & Developers",
+  "Manufacturing & Industry",
+  "Automotive & Consumer Brands",
+  "Shopping Malls",
+  "Corporate Companies"
+ ],
+ "brands": [
+  {
+   "name": "Sun TV",
+   "logo": "./assets/tv-logos/sun-tv.png"
+  },
+  {
+   "name": "Star Pravah",
+   "logo": "./assets/tv-logos/star-pravah.png"
+  },
+  {
+   "name": "Zee TV",
+   "logo": "./assets/tv-logos/zee-tv.png"
+  },
+  {
+   "name": "StarPlus",
+   "logo": "./assets/tv-logos/star-plus.png"
+  },
+  {
+   "name": "Star Sports",
+   "logo": "./assets/tv-logos/star-sports.png"
+  },
+  {
+   "name": "Sony SAB",
+   "logo": "./assets/tv-logos/sony-sab.png"
+  },
+  {
+   "name": "Colors",
+   "logo": "./assets/tv-logos/colors.png"
+  },
+  {
+   "name": "Star Utsav",
+   "logo": "./assets/tv-logos/star-utsav.png"
+  },
+  {
+   "name": "Star Vijay",
+   "logo": "./assets/tv-logos/star-vijay.png"
+  },
+  {
+   "name": "Star Maa",
+   "logo": "./assets/tv-logos/star-maa.png"
+  }
+ ],
+ "contact": {
+  "phone": "+919884004788",
+  "email": "info@sivanfilms.com",
+  "locations": "Chennai | Salem | Bengaluru",
+  "director": "Ramesh",
+  "logo": "./assets/sivan-films-logo.jpg"
+ },
+ "gardenVideos": [
+  "https://res.cloudinary.com/xn6xqtlk/video/upload/v1795520207/video-2_1.mp4",
+  "https://res.cloudinary.com/xn6xqtlk/video/upload/v1795520322/video-3_1.mp4"
+ ],
+ "metaverseVideos": [
+  "https://res.cloudinary.com/xn6xqtlk/video/upload/v1795519035/video-1.mp4",
+  "https://res.cloudinary.com/xn6xqtlk/video/upload/v1795519599/video-2.mp4",
+  "./assets/billboard/video-3.mp4"
+ ],
+ "gallery": [
+  "./assets/about-gallery/photo-1.jpg",
+  "./assets/about-gallery/photo-2.jpg",
+  "./assets/about-gallery/photo-3.jpg",
+  "./assets/about-gallery/photo-4.jpg",
+  "./assets/about-gallery/photo-5.jpg",
+  "./assets/about-gallery/photo-6.jpg",
+  "./assets/about-gallery/photo-7.jpg"
+ ],
+ "legal": {
+  "terms": {
+   "title": "Terms & Conditions",
+   "updatedAt": "2026-11-24",
+   "body": "About this website\nWelcome to Sivan Films. This website introduces our advertising, film production, animation, media planning and immersive experience services. By using the website, please follow these terms and use the studio responsibly.\n\nProject enquiries and quotations\nSubmitting an enquiry or speaking with our assistant does not confirm a booking. Availability, scope, deliverables, timelines and fees will be agreed separately in a written quotation or project agreement. Website examples are illustrative; final results depend on the agreed brief.\n\nPayments, changes and cancellations\nPayment milestones, taxes, revisions, cancellation charges and any refunds will be set out in your project quotation or agreement before work begins. Changes to the approved brief may affect cost and delivery dates. Contact our team to discuss any change or cancellation.\n\nCreative work and ownership\nThe Sivan Films name, branding, website design and original creative material belong to Sivan Films or their respective owners. Please obtain permission before copying, distributing or commercially reusing them. Ownership and usage rights for commissioned work are defined in the project agreement. Third-party logos and examples remain the property of their owners and do not imply endorsement.\n\nMaterials you provide\nPlease provide accurate enquiry details and only share material you have permission to use. Do not submit passwords, payment card details or unnecessary sensitive personal information. Do not misuse forms, attempt unauthorised access or interfere with the website.\n\nExternal services and assistant answers\nWhatsApp, map links and other external services operate under their own terms and privacy policies. Our enquiry assistant provides general information based on website content; please confirm prices, availability and commitments directly with the team.\n\nWebsite availability\nWe aim to keep information accurate and the website available, but content and features may change or be temporarily unavailable. Nothing on this page excludes rights or responsibilities that cannot lawfully be excluded. An agreed project contract governs the services provided for that project.\n\nUpdates and contact\nWe may update these terms and will show the revision date on this page. For questions about the website or a project, use the contact details below."
+  },
+  "privacy": {
+   "title": "Privacy Policy",
+   "updatedAt": "2026-11-24",
+   "body": "Who we are\nSivan Films operates this website to showcase our studio and respond to enquiries about our creative services. This policy explains how information is used when you explore the studio or contact us.\n\nInformation you share\nOur project enquiry form collects your name, phone number or email, optional company name, selected service and project details. Questions sent to the studio assistant are processed to produce a reply. Please avoid including passwords, financial information or sensitive personal details in forms or chat.\n\nHow we use information\nWe use enquiry details to respond to your request, understand your requirements, prepare quotations and communicate about a potential project. We use assistant questions to provide relevant service information. Submitting an enquiry requests a response about that enquiry; it does not subscribe you to unrelated marketing.\n\nStorage and access\nSubmitted project enquiries are stored in the website database and can be viewed by authorised administrators. The current studio assistant generates replies from website content without storing chat transcripts in the enquiry database. Hosting infrastructure may process technical information needed to deliver and protect the site. We do not sell enquiry information.\n\nCookies and browser storage\nThe studio saves explored-room progress in your browser local storage and keeps navigation state in browser history. You can clear saved progress through your browser settings. Administrator sign-in uses a session cookie to protect the content editor. The current website does not use advertising or analytics cookies.\n\nExternal links and services\nChoosing WhatsApp opens a third-party service. A WhatsApp enquiry is sent only when you choose to send it there. Map links and other external sites have their own privacy practices. Information you share with those services is governed by their policies.\n\nRetention and your choices\nEnquiries remain in our records until removed by the team. We review retention based on enquiry handling, project needs and applicable obligations. You can contact us to request access, correction or deletion of information you provided, withdraw permission for further enquiry follow-up, or raise a privacy concern. We will review your request and explain any information we need to retain for an ongoing project or legal obligation.\n\nSecurity and younger visitors\nAdministrator access is restricted, but no online system can guarantee absolute security. This website is intended for business and project enquiries and is not directed at children. If a child has submitted personal information, a parent or guardian can contact us to request its removal.\n\nPolicy updates and privacy contact\nWe may revise this policy when the website or our practices change. The latest revision date appears above. For privacy questions and requests, contact Sivan Films using the email or phone below with the subject “Privacy request”."
+  }
+ },
+ "serviceCategories": [
+  {
+   "id": "education",
+   "name": "Education",
+   "images": []
+  },
+  {
+   "id": "hospital",
+   "name": "Hospital",
+   "images": []
+  },
+  {
+   "id": "textile",
+   "name": "Textile",
+   "images": []
+  },
+  {
+   "id": "real-estate",
+   "name": "Real Estate",
+   "images": []
+  }
+ ]
+}
