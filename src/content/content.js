@@ -36,7 +36,7 @@ export const tel = (phone) => `tel:${phone.replace(/[^+\d]/g, '')}`
 export const whatsApp = (text) => `https://wa.me/${content.contact.phone.replace(/\D/g, '')}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 export const EXPO = 'https://virtual-expo-nine.vercel.app/'
 
-// Videos. The website plays some from Cloudinary; the second address is the same video in the assets folder.
+// Videos. The website plays some from Cloudinary; the second address is the same video, made smaller, in the assets folder.
 const CLOUD = 'https://res.cloudinary.com/xn6xqtlk/video/upload/'
 const PAIRS = [
   [`${CLOUD}v1795519035/video-1.mp4`, './assets/billboard/video-1.mp4'],
@@ -45,8 +45,8 @@ const PAIRS = [
   [`${CLOUD}v1795520322/video-3_1.mp4`, './assets/garden-showreel/video-3.mp4'],
 ]
 const same = (a, b) => a.replace(/^\.?\//, '') === b.replace(/^\.?\//, '')
-/** Addresses to try for a video, best first. */
-export const sources = (url) => PAIRS.find((p) => p.some((u) => same(u, url))) ?? [url]
+/** Addresses to try for a video: the small copy first, then Cloudinary. */
+export const sources = (url) => PAIRS.find((p) => p.some((u) => same(u, url)))?.slice().reverse() ?? [url]
 /** All six videos, for the two screens of the AD Film Room. */
 export const allVideos = () => {
   const list = [...content.gardenVideos, ...content.metaverseVideos, './assets/garden-showreel/video-1.mp4', ...PAIRS.map((p) => p[0])]
