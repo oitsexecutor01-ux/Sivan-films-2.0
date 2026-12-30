@@ -37,7 +37,7 @@ function Visitor({ solids }) {
 }
 
 function Showroom() {
-  const { scene } = useGLTF(MODEL, false, false)
+  const { scene } = useGLTF(MODEL, false, true) // packed with meshopt
   const [layout, setLayout] = useState(null)
   useEffect(() => { fetch(LAYOUT).then((r) => r.json()).then(setLayout) }, [])
   const solids = useMemo(() => layout?.colliders

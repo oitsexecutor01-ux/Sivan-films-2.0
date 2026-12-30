@@ -17,6 +17,7 @@ import Hud from './ui/Hud.jsx'
 
 const WORLDS = { jewellery: ['Sivan Jewellery', lazy(() => import('./worlds/Jewellery.jsx'))], expo: ['Virtual Expo', lazy(() => import('./worlds/Expo.jsx'))] }
 const asked = new URLSearchParams(location.search).get('room')
+const loadInterior = () => import('./interior/Interior.jsx') // comes after the outside of the building
 const NEXT = { high: 'medium', medium: 'low', low: 'low' }
 
 export default function App() {
@@ -30,20 +31,26 @@ export default function App() {
     hadMouse.current = false
   }, [])
   const [world, setWorld] = useState(WORLDS[asked] ? asked : null)
+  const [Interior, setInterior] = useState(null)
+  const waiting = useRef(null) // what a visitor asked for before the inside was there
+  useEffect(() => { loadInterior().then((m) => setInterior(() => m.default)) }, [])
+  useEffect(() => { if (Interior) { waiting.current?.(); waiting.current = null } }, [Interior])
+  const withInterior = (go) => { if (Interior) go(); else waiting.current = go }
+  const direct = Boolean(roomFromLink(WORLDS[asked] ? 'meta' : asked)) // a link straight into a room
   const ready = useCallback(() => setStage((s) => {
     if (s !== 'loading') return s
     nav.start = roomFromLink(WORLDS[asked] ? 'meta' : asked)
     return nav.start ? 'inside' : 'arriving'
   }), [])
   const slow = useCallback(() => setTier((t) => NEXT[t]), [])
-  const enter = () => setStage((s) => (s === 'outside' || s === 'arriving' ? 'entering' : s))
+  const enter = () => withInterior(() => setStage((s) => (s === 'outside' || s === 'arriving' ? 'entering' : s)))
   const q = quality(tier)
   useEffect(() => { nav.show = (item) => { if (mouseState().on) { hadMouse.current = true; releaseMouse() } setDetail(item) }; nav.visit = setWorld; document.title = site.title }, [])
   useEffect(() => {
     nav.enter = (id) => {
       if (stage === 'inside') return nav.go?.(id)
       nav.start = id
-      if (stage !== 'entering') setStage('inside')
+      if (stage !== 'entering') withInterior(() => setStage('inside'))
     }
     if (stage !== 'inside') return
     // the address follows the visitor, so it can be shared and survives a reload
@@ -58,7 +65,7 @@ export default function App() {
     }
     follow()
     return onMove(follow)
-  }, [stage])
+  }, [stage, Interior])
   const [worldName, World] = WORLDS[world] ?? []
 
   return (
@@ -75,11 +82,11 @@ export default function App() {
         <Suspense fallback={null}>
           <LookProvider look={site.look}>
             <Site quality={q} />
-            <Building doorOpen={['entering', 'inside', 'fading'].includes(stage)} inside={stage === 'inside'} onEnter={enter} />
+            <Building Interior={Interior} doorOpen={['entering', 'inside', 'fading'].includes(stage)} inside={stage === 'inside'} onEnter={enter} />
           </LookProvider>
           <Effects quality={q} inside={stage === 'inside' || stage === 'fading'} />
           <CameraRig stage={stage} setStage={setStage} />
-          <Watch onReady={ready} onSlow={slow} />
+          {(Interior || !direct) && <Watch onReady={ready} onSlow={slow} />}
         </Suspense>
       </Canvas>
       <Hud stage={stage} onEnter={enter} onLeave={() => setStage('fading')} />

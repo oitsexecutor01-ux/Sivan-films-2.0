@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { CORE, FEATURE, ROOMS, WALL } from '../config/plan.js'
 import { allVideos, content, offices, room as site } from '../content/content.js'
 import * as W from '../content/windows.js'
+import { imageUrl } from '../lib/images.js'
 import * as D from './drawings.js'
 import Panel from './Panel.jsx'
 import VideoPanel from './VideoPanel.jsx'
@@ -97,6 +98,12 @@ const PLACES = [
     ...extra(2, toRight(edge('certificates'))(4.6, 1.45), 2.9, 1.6, 'certificates'),
   ],
 ]
+
+const fetched = {}
+/** Fetches the pictures of a floor before the visitor gets there. */
+export const fetchPictures = (level) => {
+  fetched[level] ??= PLACES[level]().map((p) => imageUrl(p.image)).filter(Boolean).map((src) => Object.assign(new Image(), { crossOrigin: 'anonymous', src }))
+}
 
 export default function Rooms({ level, active }) {
   const items = useMemo(() => PLACES[level](), [level])

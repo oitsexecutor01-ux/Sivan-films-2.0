@@ -2,7 +2,6 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { viteSingleFile } from 'vite-plugin-singlefile'
 
 const file = (p) => fileURLToPath(new URL(p, import.meta.url))
 
@@ -16,11 +15,12 @@ const treeShapesOnly = {
   },
 }
 
-// singlefile: the code is one index.html. Pictures, videos and the showroom stay separate files in dist/assets.
+// Code and pictures of the building go to dist/app, with a new name whenever they change, so browsers may keep them.
+// Photos, videos and the showroom stay in dist/assets under their own names.
 export default defineConfig({
   base: './',
-  plugins: [treeShapesOnly, react(), tailwindcss(), viteSingleFile()],
+  plugins: [treeShapesOnly, react(), tailwindcss()],
   optimizeDeps: { exclude: ['ez-tree-shapes', '@dgreenheck/ez-tree'] },
   server: { proxy: { '/api': 'http://localhost:4000' } }, // the Sivan Films backend, for the forms
-  build: { chunkSizeWarningLimit: 9000 },
+  build: { assetsDir: 'app', chunkSizeWarningLimit: 9000 },
 })

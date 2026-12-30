@@ -6,6 +6,7 @@ import { getState, lift, watch } from '../elevator/lift.js'
 import Elevator from './Elevator.jsx'
 import Floor from './Floor.jsx'
 import Stairs from './Stairs.jsx'
+import { fetchPictures } from '../rooms/Rooms.jsx'
 
 /** Floors you can see from height y. In the middle of the stairs that is two of them, behind closed elevator doors only the next one. */
 const near = (y) => {
@@ -18,6 +19,19 @@ const near = (y) => {
 export default function Interior({ active }) {
   const { gl, invalidate } = useThree()
   const [shown, setShown] = useState('0')
+  // Seen from outside, the floors are built one after the other, so the opening shot does not wait for them.
+  const [count, setCount] = useState(1)
+  useEffect(() => {
+    if (active || count === LEVELS.length) return
+    const t = setTimeout(() => setCount(count + 1), 250)
+    return () => clearTimeout(t)
+  }, [active, count])
+  // Inside, the pictures of the other floors come in the background, the nearest floor first.
+  useEffect(() => {
+    if (!active) return
+    const t = setTimeout(() => [...LEVELS].sort((a, b) => Math.abs(a - me.level) - Math.abs(b - me.level)).forEach(fetchPictures), 1500)
+    return () => clearTimeout(t)
+  }, [active])
   useEffect(() => {
     if (!active) { setShown('0'); return } // you always come in on the ground floor
     const look = () => setShown(near(me.y))
@@ -25,12 +39,12 @@ export default function Interior({ active }) {
     const off = [onMove(look), watch(look)]
     return () => off.forEach((f) => f())
   }, [active])
-  useEffect(() => { gl.shadowMap.needsUpdate = true; invalidate() }, [shown, active, gl, invalidate])
+  useEffect(() => { gl.shadowMap.needsUpdate = true; invalidate() }, [shown, count, active, gl, invalidate])
   return (
     <group>
       <Stairs />
       <Elevator active={active} />
-      {LEVELS.filter((l) => !active || shown.includes(l)).map((l) => <Floor key={l} level={l} active={active} boards={active || l === 0} />)}
+      {LEVELS.filter((l) => (active ? shown.includes(l) : l < count)).map((l) => <Floor key={l} level={l} active={active} boards={active || l === 0} />)}
     </group>
   )
 }

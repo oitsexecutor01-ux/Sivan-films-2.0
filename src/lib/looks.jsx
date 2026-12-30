@@ -1,6 +1,7 @@
-import { createContext, useContext, useMemo } from 'react'
+import { createContext, useContext, useEffect, useMemo } from 'react'
+import { useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { useAssets } from './assets.js'
+import { loadRelief, useAssets } from './assets.js'
 import { weather, windowGlass } from './shaders.js'
 
 const LookContext = createContext(null)
@@ -95,5 +96,7 @@ function realisticLook(a) {
 export function LookProvider({ look, children }) {
   const assets = useAssets()
   const value = useMemo(() => (look === 'model' ? modelLook() : realisticLook(assets)), [look, assets])
+  const invalidate = useThree((s) => s.invalidate)
+  useEffect(() => { loadRelief(Object.values(value.mat)).then(() => invalidate()) }, [value, invalidate])
   return <LookContext.Provider value={value}>{children}</LookContext.Provider>
 }

@@ -4,8 +4,10 @@ import * as THREE from 'three'
 
 // Every picture in src/assets, by file name without its ending.
 const files = import.meta.glob('../assets/*.webp', { eager: true, query: '?url', import: 'default' })
-const names = Object.keys(files).map((f) => f.match(/([^/]+)\.webp$/)[1])
-const urls = Object.values(files)
+const all = Object.entries(files).map(([f, url]) => [f.match(/([^/]+)\.webp$/)[1], url])
+const relief = all.filter(([n]) => n.endsWith('normal')), first = all.filter(([n]) => !n.endsWith('normal'))
+const names = first.map(([n]) => n), urls = first.map(([, url]) => url)
+useLoader.preload(THREE.TextureLoader, urls) // start at once, while the text of the website is still on its way
 
 /** sky_park.webp holds light values: (light / 4) ^ (1 / 2.4). Turn it back into light. */
 function toLight(img, grey = () => 0) {
@@ -31,12 +33,33 @@ function toLight(img, grey = () => 0) {
   return t
 }
 
+/** Stands in for a relief picture until loadRelief brings the real one. */
+function smooth(name) {
+  const c = document.createElement('canvas'), ctx = c.getContext('2d')
+  c.width = c.height = 1
+  ctx.fillStyle = '#8080ff'; ctx.fillRect(0, 0, 1, 1)
+  const t = new THREE.CanvasTexture(c)
+  t.userData.relief = name
+  return t
+}
+
+/** The fine relief of plaster, stone and wood. It comes after the first view, so the building shows sooner. */
+export async function loadRelief(materials) {
+  const loader = new THREE.ImageLoader()
+  await Promise.allSettled(relief.map(async ([name, url]) => {
+    const image = await loader.loadAsync(url)
+    const maps = new Set(materials.map((m) => m.normalMap).filter((t) => t?.userData.relief === name))
+    maps.forEach((t) => t.dispose()) // its size changes
+    maps.forEach((t) => { t.source.data = image; t.needsUpdate = true })
+  }))
+}
+
 let ready
 export function useAssets() {
   const loaded = useLoader(THREE.TextureLoader, urls)
   return useMemo(() => {
     if (ready) return ready
-    ready = Object.fromEntries(names.map((n, i) => [n, loaded[i]]))
+    ready = Object.fromEntries([...names.map((n, i) => [n, loaded[i]]), ...relief.map(([n]) => [n, smooth(n)])])
     for (const [n, t] of Object.entries(ready)) {
       t.wrapS = t.wrapT = THREE.RepeatWrapping
       t.anisotropy = 8

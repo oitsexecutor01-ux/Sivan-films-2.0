@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { musicOn, sayWelcome } from '../lib/music.js'
 import ElevatorPanel from './ElevatorPanel.jsx'
 import Joystick from './Joystick.jsx'
 import Menu from './Menu.jsx'
@@ -9,11 +8,10 @@ import Welcome from './Welcome.jsx'
 
 const button = 'pointer-events-auto min-h-11 rounded-full px-5 text-[15px] font-medium shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900'
 
-/** Greeting for eight seconds when a visitor comes in; spoken too when they chose music. */
+/** Greeting for eight seconds when a visitor comes in. */
 function Greeting() {
   const [shown, setShown] = useState(true)
   useEffect(() => {
-    if (musicOn()) sayWelcome()
     const t = setTimeout(() => setShown(false), 8000)
     return () => clearTimeout(t)
   }, [])

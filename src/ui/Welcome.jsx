@@ -2,7 +2,6 @@ import { site } from '../config/site.js'
 import { content } from '../content/content.js'
 import { policy } from '../content/windows.js'
 import { imageUrl } from '../lib/images.js'
-import { playMusic } from '../lib/music.js'
 import { nav } from '../lib/nav.js'
 
 const small = 'pointer-events-auto underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-white'
@@ -21,8 +20,7 @@ export default function Welcome({ shown, onEnter }) {
             <p className="mt-3 max-w-md [@media(max-height:560px)]:hidden text-[17px] leading-relaxed text-white/90">{site.intro}</p>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">
-            <button type="button" onClick={() => { playMusic(true); onEnter() }} className="pointer-events-auto min-h-12 rounded-full bg-white px-7 text-[17px] font-semibold text-neutral-900 transition-colors hover:bg-[#f0dccb] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">Enter with music</button>
-            <button type="button" onClick={onEnter} className="pointer-events-auto min-h-11 rounded-full px-2 font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white">Explore without sound</button>
+            <button type="button" onClick={onEnter} className="pointer-events-auto min-h-12 rounded-full bg-white px-7 text-[17px] font-semibold text-neutral-900 transition-colors hover:bg-[#f0dccb] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">Enter the building</button>
             <p className="text-sm text-white/85"><span className="pointer-coarse:hidden">Drag to turn, scroll to zoom</span><span className="hidden pointer-coarse:inline">Drag to turn, pinch to zoom</span></p>
           </div>
         </div>
